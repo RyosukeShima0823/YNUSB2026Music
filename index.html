@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>音委リフレクション</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 音委リフレクション</h1>
+            <p class="subtitle">パートリーダー用 リフレクションフォーム</p>
+        </header>
+
+        <main>
+            <!-- 進捗表示 -->
+            <div class="progress-bar">
+                <div class="progress-step active" data-step="1">1</div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="2">2</div>
+                <div class="progress-line"></div>
+                <div class="progress-step" data-step="3">3</div>
+            </div>
+
+            <!-- 画面1: パート選択 -->
+            <section id="step1" class="form-step active">
+                <h2>パートを選択してください</h2>
+                <div class="form-group">
+                    <label>あなたのパート</label>
+                    <div class="select-wrapper">
+                        <select id="part" class="form-select" required>
+                            <option value="">-- パートを選択 --</option>
+                            <option value="ふえぼえ">ふえぼえ</option>
+                            <option value="クラリネット">クラリネット</option>
+                            <option value="サックス">サックス</option>
+                            <option value="トランペット">トランペット</option>
+                            <option value="ホルン">ホルン</option>
+                            <option value="トロンボーン">トロンボーン</option>
+                            <option value="バス">バス</option>
+                            <option value="パーカス">パーカス</option>
+                        </select>
+                    </div>
+                </div>
+                <button id="toStep2" class="btn btn-primary" disabled>
+                    次へ進む
+                    <span class="btn-icon">→</span>
+                </button>
+            </section>
+
+            <!-- 画面2: 曲名選択 -->
+            <section id="step2" class="form-step">
+                <h2>曲名を選択してください</h2>
+                <div class="current-part-display">
+                    <span class="label">選択中のパート:</span>
+                    <span id="displayPart" class="value"></span>
+                </div>
+                <div class="form-group">
+                    <label>曲名</label>
+                    <div class="select-wrapper">
+                        <select id="song" class="form-select" required>
+                            <option value="">-- 曲名を選択 --</option>
+                            <option value="鷲">鷲</option>
+                            <option value="風之舞">風之舞</option>
+                            <option value="ジャバループ">ジャバループ</option>
+                            <option value="アルメニアンダンス">アルメニアンダンス</option>
+                            <option value="ブロックM">ブロックM</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="btn-group">
+                    <button id="backToStep1" class="btn btn-secondary">
+                        <span class="btn-icon">←</span>
+                        戻る
+                    </button>
+                    <button id="toStep3" class="btn btn-primary" disabled>
+                        次へ進む
+                        <span class="btn-icon">→</span>
+                    </button>
+                </div>
+            </section>
+
+            <!-- 画面3: 詳細入力 -->
+            <section id="step3" class="form-step">
+                <h2>詳細を入力してください</h2>
+                <div class="current-info">
+                    <div class="info-item">
+                        <span class="label">パート:</span>
+                        <span id="displayPart2" class="value"></span>
+                    </div>
+                    <div class="info-item">
+                        <span class="label">曲名:</span>
+                        <span id="displaySong" class="value"></span>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="measure">小節番号や場所 <span class="required">必須</span></label>
+                    <input type="text" id="measure" class="form-input" placeholder="例: 16小節目、練習番号Bの直後など">
+                </div>
+
+                <div class="form-group">
+                    <label>伝えたい対象者 <span class="required">※少なくとも1つ選択</span></label>
+                    <div class="checkbox-group">
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="targets" value="all">
+                            <span class="checkmark"></span>
+                            全員
+                        </label>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="targets" value="conductor">
+                            <span class="checkmark"></span>
+                            指揮者
+                        </label>
+                        <div class="checkbox-subgroup">
+                            <p class="subgroup-title">パート:</p>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="targets" value="flute">
+                                <span class="checkmark"></span>
+                                ふえぼえ
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="targets" value="clarinet">
+                                <span class="checkmark"></span>
+                                クラリネット
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="targets" value="sax">
+                                <span class="checkmark"></span>
+                                サックス
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="targets" value="trumpet">
+                                <span class="checkmark"></span>
+                                トランペット
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="targets" value="horn">
+                                <span class="checkmark"></span>
+                                ホルン
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="targets" value="trombone">
+                                <span class="checkmark"></span>
+                                トロンボーン
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="targets" value="bass">
+                                <span class="checkmark"></span>
+                                バス
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="targets" value="percussion">
+                                <span class="checkmark"></span>
+                                パーカス
+                            </label>
+                        </div>
+                        <label class="checkbox-item">
+                            <input type="checkbox" name="targets" value="other">
+                            <span class="checkmark"></span>
+                            その他
+                        </label>
+                    </div>
+                    <div id="otherTargetGroup" class="form-group hidden">
+                        <label for="otherTarget">その他の対象者</label>
+                        <input type="text" id="otherTarget" class="form-input" placeholder="例: 楽器係、譜面台係など">
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="details">詳細 <span class="optional">任意</span></label>
+                    <textarea id="details" class="form-textarea" rows="4" placeholder="伝えたいことや気付いた点などを自由に記入してください"></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>音委リフレクションで取り上げるか</label>
+                    <div class="radio-group">
+                        <label class="radio-item">
+                            <input type="radio" name="reflection" value="yes" checked>
+                            <span class="radiomark"></span>
+                            Yes
+                        </label>
+                        <label class="radio-item">
+                            <input type="radio" name="reflection" value="no">
+                            <span class="radiomark"></span>
+                            No
+                        </label>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button id="backToStep2" class="btn btn-secondary">
+                        <span class="btn-icon">←</span>
+                        戻る
+                    </button>
+                    <button id="submit" class="btn btn-primary btn-submit">
+                        <span class="btn-icon">📤</span>
+                        送信する
+                    </button>
+                </div>
+            </section>
+
+            <!-- 送信完了メッセージ -->
+            <section id="successMessage" class="form-step">
+                <div class="success-content">
+                    <div class="success-icon">✅</div>
+                    <h2>送信完了！</h2>
+                    <p>データが正常に記録されました。</p>
+                    <div class="success-info">
+                        <p id="successTimestamp"></p>
+                    </div>
+                    <button id="continueBtn" class="btn btn-primary">
+                        <span class="btn-icon">🔄</span>
+                        続けて入力する
+                    </button>
+                </div>
+            </section>
+
+            <!-- ローディング表示 -->
+            <div id="loading" class="loading-overlay hidden">
+                <div class="loading-content">
+                    <div class="spinner"></div>
+                    <p>送信中...</p>
+                </div>
+            </div>
+
+            <!-- エラー表示 -->
+            <div id="errorMessage" class="error-message hidden">
+                <div class="error-content">
+                    <div class="error-icon">⚠️</div>
+                    <h3>エラーが発生しました</h3>
+                    <p id="errorText"></p>
+                    <button id="retryBtn" class="btn btn-primary">
+                        再試行
+                    </button>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>YNUSB 音委リフレクションシステム</p>
+        </footer>
+    </div>
+
+    <script src="config.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
