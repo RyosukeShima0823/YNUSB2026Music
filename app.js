@@ -287,8 +287,14 @@ function initEventListeners() {
     // ステップ移動
     elements.toStep2Btn.addEventListener('click', goToStep2);
     elements.toStep3Btn.addEventListener('click', goToStep3);
-    elements.backToStep1Btn.addEventListener('click', backToStep1);
-    elements.backToStep2Btn.addEventListener('click', backToStep2);
+    
+    // 戻るボタン（上部と下部の両方）
+    const backToStep1Btns = document.querySelectorAll('#backToStep1, #backToStep1Bottom');
+    backToStep1Btns.forEach(btn => btn.addEventListener('click', backToStep1));
+    
+    const backToStep2Btns = document.querySelectorAll('#backToStep2, #backToStep2Bottom');
+    backToStep2Btns.forEach(btn => btn.addEventListener('click', backToStep2));
+    
     elements.submitBtn.addEventListener('click', submitForm);
     elements.continueBtn.addEventListener('click', continueInput);
     elements.retryBtn.addEventListener('click', closeError);
