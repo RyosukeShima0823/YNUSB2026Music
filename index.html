@@ -3,14 +3,13 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>音委リフレクション</title>
+    <title>リフレクション</title>
     <link rel="stylesheet" href="styles.css">
 </head>
 <body>
     <div class="container">
         <header>
-            <h1>🎵 音委リフレクション</h1>
-            <p class="subtitle">パートリーダー用 リフレクションフォーム</p>
+            <h1>音委に届くリフレクション</h1>
         </header>
 
         <main>
@@ -67,11 +66,20 @@
                     <div class="select-wrapper">
                         <select id="song" class="form-select" required>
                             <option value="">-- 曲名を選択 --</option>
-                            <option value="鷲">鷲</option>
-                            <option value="風之舞">風之舞</option>
-                            <option value="ジャバループ">ジャバループ</option>
-                            <option value="アルメニアンダンス">アルメニアンダンス</option>
-                            <option value="ブロックM">ブロックM</option>
+                            <option value="プレリュード">プレリュード</option>
+                            <option value="ガリバー">ガリバー</option>
+                            <option value="モンフジ">モンフジ</option>
+                            <option value="スウィングしなけりゃ">スウィングしなけりゃ</option>
+                            <option value="情熱大陸">情熱大陸</option>
+                            <option value="ブラボーブラス">ブラボーブラス</option>
+                            <option value="ラピュタ">ラピュタ</option>
+                            <option value="シバ1">シバ1</option>
+                            <option value="シバ2">シバ2</option>
+                            <option value="シバ3">シバ3</option>
+                            <option value="シバ4">シバ4</option>
+                            <option value="陽はまた昇る">陽はまた昇る</option>
+                            <option value="ジングルベル">ジングルベル</option>
+
                         </select>
                     </div>
                 </div>
@@ -125,6 +133,29 @@
                             <span class="checkmark"></span>
                             指揮者
                         </label>
+                        <div class="checkbox-subgroup">
+                            <p class="subgroup-title">役割:</p>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="targets" value="melody">
+                                <span class="checkmark"></span>
+                                メロディ
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="targets" value="accompaniment">
+                                <span class="checkmark"></span>
+                                伴奏
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="targets" value="obbligato">
+                                <span class="checkmark"></span>
+                                オブリガード/裏メロ
+                            </label>
+                            <label class="checkbox-item">
+                                <input type="checkbox" name="targets" value="rhythm">
+                                <span class="checkmark"></span>
+                                リズム隊
+                            </label>
+                        </div>
                         <div class="checkbox-subgroup">
                             <p class="subgroup-title">パート:</p>
                             <label class="checkbox-item">

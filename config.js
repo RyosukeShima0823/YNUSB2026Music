@@ -9,6 +9,6 @@
 // 2. 「ウェブアプリ」を選択
 // 3. 「アクセス権のあるユーザー」を「全員」に設定
 // 4. デプロイ後に表示されるURLをコピー
-const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbxQAi5UwaDzQTbNH11QyJ5scPEmumNGfQ2VCLSxwDbOsESTjp1WsC4OvskMkmdpp9SkTQ/exec';
+const GAS_WEB_APP_URL = 'https://script.google.com/macros/s/AKfycbzG_5TJ85UR5-DpPEqhcd9SCswwBRfNRhwE050-Jxzj0ZBgO2-Xn12VRLEfzctBahxh/exec';
 
 // 例: 'https://script.google.com/macros/s/AKfycbx.../exec'
