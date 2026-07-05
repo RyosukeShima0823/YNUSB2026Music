@@ -93,19 +93,25 @@ function processFormData(data) {
     data.part || '',                              // B: パート
     data.song || '',                              // C: 曲名
     data.measure || '',                           // D: 小節番号/場所
-    targets.all ? '1' : '',                       // E: 全員
-    targets.conductor ? '1' : '',                 // F: 指揮者
-    targets.flute ? '1' : '',                     // G: ふえぼえ
-    targets.clarinet ? '1' : '',                  // H: クラリネット
-    targets.sax ? '1' : '',                       // I: サックス
-    targets.trumpet ? '1' : '',                   // J: トランペット
-    targets.horn ? '1' : '',                      // K: ホルン
-    targets.trombone ? '1' : '',                  // L: トロンボーン
-    targets.bass ? '1' : '',                      // M: バス
-    targets.percussion ? '1' : '',                // N: パーカス
-    data.otherTarget || '',                       // O: その他対象
-    data.details || '',                           // P: 詳細
-    data.reflection ? 'Yes' : 'No'               // Q: 音委リフレクション
+    data.reflection ? 'Yes' : 'No',               // E: 音委リフレクション
+    data.details || '',                           // U: 詳細
+    targets.all ? '1' : '',                       // F: 全員
+    targets.conductor ? '1' : '',                 // G: 指揮者
+    targets.melody ? '1' : '',                    // H: メロディ
+    targets.accompaniment ? '1' : '',             // I: 伴奏
+    targets.obbligato ? '1' : '',                 // J: オブリガード/裏メロ
+    targets.rhythm ? '1' : '',                    // K: リズム隊
+    targets.flute ? '1' : '',                     // L: ふえぼえ
+    targets.clarinet ? '1' : '',                  // M: クラリネット
+    targets.sax ? '1' : '',                       // N: サックス
+    targets.trumpet ? '1' : '',                   // O: トランペット
+    targets.horn ? '1' : '',                      // P: ホルン
+    targets.trombone ? '1' : '',                  // Q: トロンボーン
+    targets.bass ? '1' : '',                      // R: バス
+    targets.percussion ? '1' : '',                // S: パーカス
+    data.otherTarget || ''                        // T: その他対象
+    
+    
   ];
   
   // データを行の末尾に追加
@@ -156,8 +162,13 @@ function createHeaders(sheet) {
     'パート',
     '曲名',
     '小節番号/場所',
+    '音委リフレクション',
     '全員',
     '指揮者',
+    'メロディ',
+    '伴奏',
+    'オブリガード/裏メロ',
+    'リズム隊',
     'ふえぼえ',
     'クラリネット',
     'サックス',
@@ -167,8 +178,8 @@ function createHeaders(sheet) {
     'バス',
     'パーカス',
     'その他対象',
-    '詳細',
-    '音委リフレクション'
+    '詳細'
+    
   ];
   
   sheet.appendRow(headers);
@@ -189,17 +200,21 @@ function createHeaders(sheet) {
   sheet.setColumnWidth(4, 150); // 小節番号/場所
   sheet.setColumnWidth(5, 60);  // 全員
   sheet.setColumnWidth(6, 60);  // 指揮者
-  sheet.setColumnWidth(7, 60);  // ふえぼえ
-  sheet.setColumnWidth(8, 80);  // クラリネット
-  sheet.setColumnWidth(9, 60);  // サックス
-  sheet.setColumnWidth(10, 80); // トランペット
-  sheet.setColumnWidth(11, 60); // ホルン
-  sheet.setColumnWidth(12, 80); // トロンボーン
-  sheet.setColumnWidth(13, 60); // バス
-  sheet.setColumnWidth(14, 60); // ーカス
-  sheet.setColumnWidth(15, 120); // その他対象
-  sheet.setColumnWidth(16, 300); // 詳細
-  sheet.setColumnWidth(17, 120); // 音委リフレクション
+  sheet.setColumnWidth(7, 60);  // メロディ
+  sheet.setColumnWidth(8, 60);  // 伴奏
+  sheet.setColumnWidth(9, 100); // オブリガード/裏メロ
+  sheet.setColumnWidth(10, 60); // リズム隊
+  sheet.setColumnWidth(11, 60); // ふえぼえ
+  sheet.setColumnWidth(12, 80); // クラリネット
+  sheet.setColumnWidth(13, 60); // サックス
+  sheet.setColumnWidth(14, 80); // トランペット
+  sheet.setColumnWidth(15, 60); // ホルン
+  sheet.setColumnWidth(16, 80); // トロンボーン
+  sheet.setColumnWidth(17, 60); // バス
+  sheet.setColumnWidth(18, 60); // ーカス
+  sheet.setColumnWidth(19, 120); // その他対象
+  sheet.setColumnWidth(20, 300); // 詳細
+  sheet.setColumnWidth(21, 120); // 音委リフレクション
   
   // 1行目を固定
   sheet.setFrozenRows(1);
